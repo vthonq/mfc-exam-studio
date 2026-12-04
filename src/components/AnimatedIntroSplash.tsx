@@ -76,22 +76,13 @@ export const AnimatedIntroSplash: React.FC = () => {
   return (
     <div
       key={runKey}
-      className={`no-print fixed inset-0 z-[70] bg-[#09090b] text-white flex items-center justify-center overflow-hidden select-none transition-opacity duration-350 ease-out ${
+      className={`no-print fixed inset-0 z-[70] bg-[#111113] text-white flex items-center justify-center overflow-hidden select-none transition-opacity duration-350 ease-out ${
         exiting ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
       role="dialog"
       aria-modal="true"
       aria-label="Exam Studio Hub Intro"
     >
-      {/* Dual subtle radial spotlights */}
-      <div
-        className="absolute -top-20 w-[28rem] h-[28rem] rounded-full bg-indigo-500/15 blur-3xl pointer-events-none"
-        aria-hidden="true"
-      />
-      <div
-        className="absolute -bottom-24 right-1/4 w-80 h-80 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none"
-        aria-hidden="true"
-      />
 
       {/* Quiet Skip Button */}
       <button
@@ -105,7 +96,7 @@ export const AnimatedIntroSplash: React.FC = () => {
       {/* Calm Minimal Center Stack */}
       <div className="relative z-10 max-w-md mx-auto px-6 text-center flex flex-col items-center space-y-4">
         <img
-          src="./logo.png?v=51"
+          src="./logo.png?v=52"
           alt="Exam Studio Hub"
           className="intro-logo-fade w-16 h-16 rounded-2xl object-cover shadow-lg ring-1 ring-white/15 bg-zinc-900"
         />

@@ -476,19 +476,20 @@ describe('Changelog & Cross-Subject Data Integrity', () => {
     expect(prompt).toContain('JSON');
   });
 
-  it('resolves Studio 5.0 palettes, migrates legacy light/dark, and cycles cleanly', () => {
-    expect(STUDIO_PALETTES).toHaveLength(4);
+  it('resolves light/dark palettes, migrates retired palettes, and cycles cleanly', () => {
+    expect(STUDIO_PALETTES).toHaveLength(2);
     expect(resolvePalette(null)).toBe(DEFAULT_PALETTE);
     expect(resolvePalette({ theme: 'light' })).toBe('paper');
     expect(resolvePalette({ theme: 'dark' })).toBe('obsidian');
-    expect(resolvePalette({ palette: 'forest', theme: 'light' })).toBe('forest');
+    // Users who saved a retired palette keep their light/dark choice.
+    expect(resolvePalette({ palette: 'forest' as never, theme: 'light' })).toBe('paper');
+    expect(resolvePalette({ palette: 'indigo' as never, theme: 'dark' })).toBe('obsidian');
 
-    const forestMeta = getPaletteMeta('forest');
-    expect(forestMeta.theme).toBe('dark');
-    expect(forestMeta.swatches).toHaveLength(3);
+    expect(getPaletteMeta('paper').theme).toBe('light');
+    expect(getPaletteMeta('obsidian').swatches).toHaveLength(3);
 
     expect(getNextPalette('obsidian')).toBe('paper');
-    expect(getNextPalette('indigo')).toBe('obsidian');
+    expect(getNextPalette('paper')).toBe('obsidian');
   });
 
   it('keeps Smart Focus Drill choices unique, integer for full m-ary trees, and shuffled across seeds', () => {

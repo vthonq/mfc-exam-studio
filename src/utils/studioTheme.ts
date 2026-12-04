@@ -15,44 +15,27 @@ export const DEFAULT_PALETTE: StudioPalette = 'obsidian';
 export const STUDIO_PALETTES: StudioPaletteMeta[] = [
   {
     id: 'obsidian',
-    name: 'Midnight Obsidian',
-    nameVi: 'Đêm Obsidian (Linear)',
-    tagline: 'Crisp dark canvas · sharp 1px glass',
+    name: 'Dark',
+    nameVi: 'Tối',
+    tagline: 'Calm dark desk',
     theme: 'dark',
-    metaThemeColor: '#09090b',
-    swatches: ['#09090b', '#18181d', '#6366f1'],
+    metaThemeColor: '#111113',
+    swatches: ['#111113', '#18181b', '#86a3f6'],
   },
   {
     id: 'paper',
-    name: 'Warm Ivory Paper',
-    nameVi: 'Giấy Ngà Ấm (Sáng)',
-    tagline: 'Calm ivory paper · editorial contrast',
+    name: 'Light',
+    nameVi: 'Sáng',
+    tagline: 'Calm light desk',
     theme: 'light',
-    metaThemeColor: '#faf8f5',
-    swatches: ['#faf8f5', '#ffffff', '#4f46e5'],
-  },
-  {
-    id: 'forest',
-    name: 'Deep Forest Slate',
-    nameVi: 'Rừng Đêm (Êm Mắt)',
-    tagline: 'Nordic pine dark · low-glare focus',
-    theme: 'dark',
-    metaThemeColor: '#06110e',
-    swatches: ['#06110e', '#0d1f19', '#10b981'],
-  },
-  {
-    id: 'indigo',
-    name: 'Royal Indigo',
-    nameVi: 'Xanh Chàm Studio',
-    tagline: 'Deep sapphire twilight · studio glow',
-    theme: 'dark',
-    metaThemeColor: '#070a19',
-    swatches: ['#070a19', '#111734', '#818cf8'],
+    metaThemeColor: '#f7f7f5',
+    swatches: ['#f7f7f5', '#ffffff', '#2f5bd3'],
   },
 ];
 
 export function isStudioPalette(value: unknown): value is StudioPalette {
-  return value === 'obsidian' || value === 'paper' || value === 'forest' || value === 'indigo';
+  // Old saved 'forest' / 'indigo' values fail here and fall back via theme.
+  return value === 'obsidian' || value === 'paper';
 }
 
 export function resolvePalette(

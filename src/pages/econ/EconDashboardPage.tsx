@@ -47,10 +47,6 @@ export const EconDashboardPage: React.FC<EconDashboardProps> = ({ onNavigate }) 
   return (
     <div className="space-y-6">
       <div className="studio-card relative overflow-hidden rounded-2xl p-6 lg:p-7">
-        <div
-          className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-emerald-500/15 blur-3xl"
-          aria-hidden="true"
-        />
 
         <div className="relative flex flex-col md:flex-row md:items-center md:justify-between gap-5">
           <div className="space-y-2.5 max-w-xl">

@@ -1,5 +1,5 @@
-const CACHE_NAME = 'exam-studio-v5.2';
-const SHELL_URLS = ['./', './index.html', './logo.png?v=51', './manifest.webmanifest'];
+const CACHE_NAME = 'exam-studio-v5.2.1';
+const SHELL_URLS = ['./', './index.html', './logo.png?v=52', './manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();

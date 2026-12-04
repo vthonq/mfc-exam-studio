@@ -56,7 +56,7 @@ export const AccessGate: React.FC<{ children: React.ReactNode }> = ({ children }
       <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-950 p-6">
         <div className="text-center space-y-3">
           <img
-            src="./logo.png?v=51"
+            src="./logo.png?v=52"
             alt="Exam Studio Hub"
             className="w-14 h-14 rounded-2xl mx-auto object-cover ring-2 ring-indigo-500/40"
           />
@@ -71,15 +71,7 @@ export const AccessGate: React.FC<{ children: React.ReactNode }> = ({ children }
 
   if (!firebaseUser) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#09090b] text-zinc-100 relative overflow-hidden px-4 py-8 sm:p-6">
-        <div
-          className="pointer-events-none fixed inset-0 opacity-90"
-          style={{
-            backgroundImage:
-              'radial-gradient(ellipse 75% 48% at 50% -10%, rgba(99,102,241,0.22), transparent 65%), radial-gradient(ellipse 45% 35% at 85% 90%, rgba(16,185,129,0.12), transparent 60%)',
-          }}
-          aria-hidden="true"
-        />
+      <div className="min-h-screen flex items-center justify-center bg-[#111113] text-zinc-100 relative overflow-hidden px-4 py-8 sm:p-6">
         <div className="relative z-10 max-w-5xl w-full grid lg:grid-cols-12 gap-6 lg:gap-8 items-center">
           {/* Left Column: Website Intro Showcase */}
           <div className="lg:col-span-7 space-y-5">
@@ -90,14 +82,14 @@ export const AccessGate: React.FC<{ children: React.ReactNode }> = ({ children }
 
             <div className="flex items-start gap-4">
               <img
-                src="./logo.png?v=51"
+                src="./logo.png?v=52"
                 alt="Exam Studio Hub"
                 className="w-14 h-14 rounded-2xl object-cover ring-1 ring-white/15 shadow-lg shrink-0"
               />
               <div className="space-y-1.5">
                 <h1 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-white leading-tight">
                   Master{' '}
-                  <span className="bg-gradient-to-r from-indigo-400 via-emerald-400 to-sky-400 bg-clip-text text-transparent">
+                  <span className="text-indigo-300">
                     MFC, Economics &amp; ProbStat
                   </span>{' '}
                   — In One Studio.
@@ -155,7 +147,7 @@ export const AccessGate: React.FC<{ children: React.ReactNode }> = ({ children }
                 <Search className="w-3.5 h-3.5 text-sky-400" /> Ctrl+K Command Bar
               </span>
               <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08]">
-                <Sparkles className="w-3.5 h-3.5 text-violet-400" /> Gemini AI &amp; 4 Palettes
+                <Sparkles className="w-3.5 h-3.5 text-violet-400" /> Gemini AI &amp; Dark Mode
               </span>
               <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08]">
                 <Cloud className="w-3.5 h-3.5 text-emerald-400" /> Cloud Sync &amp; A4 Print
@@ -195,10 +187,10 @@ export const AccessGate: React.FC<{ children: React.ReactNode }> = ({ children }
 
           {/* Right Column: Class Access Sign-In Card */}
           <div className="lg:col-span-5">
-            <div className="w-full rounded-2xl bg-[#111115]/95 backdrop-blur-xl border border-white/[0.1] shadow-2xl p-6 space-y-5">
+            <div className="w-full rounded-2xl bg-[#18181b] border border-white/[0.08] p-6 space-y-5">
               <div className="flex items-center gap-3">
                 <img
-                  src="./logo.png?v=51"
+                  src="./logo.png?v=52"
                   alt="Exam Studio Hub"
                   className="w-11 h-11 rounded-xl object-cover ring-1 ring-white/15 shrink-0"
                 />

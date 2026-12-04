@@ -409,7 +409,7 @@ export const Layout: React.FC<LayoutProps> = ({
             title="Exam Studio Hub"
           >
             <img
-              src="./logo.png?v=51"
+              src="./logo.png?v=52"
               alt="Exam Studio Logo"
               className="w-8 h-8 rounded-xl object-cover shadow-xs ring-1 ring-indigo-500/35 shrink-0"
             />
@@ -719,7 +719,7 @@ export const Layout: React.FC<LayoutProps> = ({
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
             <img
-              src="./logo.png?v=51"
+              src="./logo.png?v=52"
               alt="Exam Studio Logo"
               className="w-8 h-8 rounded-xl object-cover ring-1 ring-indigo-500/35 shrink-0"
             />
@@ -1302,7 +1302,7 @@ export const Layout: React.FC<LayoutProps> = ({
         </header>
 
         {/* Main Workspace Canvas with Subject Ambient Spotlight */}
-        <main className="flex-1 studio-ambient-canvas pb-24 md:pb-10">
+        <main className="flex-1 pb-24 md:pb-10">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 md:py-7">
             <UpdatesBanner onOpenHistory={() => setUpdatesOpen(true)} />
             {children}

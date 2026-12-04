@@ -1,0 +1,785 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study Desk UI</title>
+<link rel="icon" id="favicon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f5bd3'/%3E%3Cpath d='M9.5 22.5V9.5L16 16.5L22.5 9.5V22.5' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cg fill='white'%3E%3Ccircle cx='9.5' cy='22.5' r='2.4'/%3E%3Ccircle cx='9.5' cy='9.5' r='2.4'/%3E%3Ccircle cx='16' cy='16.5' r='2.4'/%3E%3Ccircle cx='22.5' cy='9.5' r='2.4'/%3E%3Ccircle cx='22.5' cy='22.5' r='2.4'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS (this block is the design system) ============ */
+:root {
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+
+  /* accent pairs: light / dark */
+  --a-light: #2f5bd3; --a-dark: #86a3f6;
+
+  --bg: #f7f7f5; --surface: #ffffff; --subtle: #f1f1ee;
+  --border: #e4e4df; --border-strong: #cfcfc8;
+  --text: #1c1c1a; --text-2: #5c5c57; --text-3: #8b8b85;
+  --accent: var(--a-light); --on-accent: #ffffff;
+  --success: #1f7a4a; --danger: #c0412e; --warning: #a5670f;
+  --shadow-pop: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.08);
+
+  --r-sm: 6px; --r-md: 8px; --r-lg: 12px;
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px;
+}
+:root[data-accent="teal"]  { --a-light: #0d7480; --a-dark: #5cc5cc; }
+:root[data-accent="plum"]  { --a-light: #6b47c2; --a-dark: #ac93f2; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111113; --surface: #18181b; --subtle: #202024;
+    --border: #2a2a2f; --border-strong: #3b3b42;
+    --text: #ececea; --text-2: #a5a5a0; --text-3: #76767a;
+    --accent: var(--a-dark); --on-accent: #0f1014;
+    --success: #4cc38a; --danger: #f0806f; --warning: #e2a94b;
+    --shadow-pop: 0 8px 28px rgba(0,0,0,.5);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111113; --surface: #18181b; --subtle: #202024;
+  --border: #2a2a2f; --border-strong: #3b3b42;
+  --text: #ececea; --text-2: #a5a5a0; --text-3: #76767a;
+  --accent: var(--a-dark); --on-accent: #0f1014;
+  --success: #4cc38a; --danger: #f0806f; --warning: #e2a94b;
+  --shadow-pop: 0 8px 28px rgba(0,0,0,.5);
+}
+:root {
+  --accent-hover: color-mix(in srgb, var(--accent) 86%, var(--text));
+  --accent-soft: color-mix(in srgb, var(--accent) 11%, transparent);
+  --success-soft: color-mix(in srgb, var(--success) 11%, transparent);
+  --danger-soft: color-mix(in srgb, var(--danger) 11%, transparent);
+  --warning-soft: color-mix(in srgb, var(--warning) 13%, transparent);
+  --focus: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+/* ============ BASE ============ */
+* { box-sizing: border-box; }
+html { -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.55 var(--font-sans); }
+h1, h2, h3, h4 { margin: 0; font-weight: 600; letter-spacing: -0.011em; }
+p { margin: 0; }
+a { color: inherit; }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.muted { color: var(--text-2); }
+.faint { color: var(--text-3); }
+:focus-visible { outline: none; box-shadow: var(--focus); }
+
+/* ============ COMPONENTS ============ */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 36px; padding: 0 14px; border-radius: var(--r-md);
+  font: 500 14px/1 var(--font-sans); cursor: pointer;
+  border: 1px solid transparent; transition: background .15s, border-color .15s, color .15s;
+}
+.btn-primary { background: var(--accent); color: var(--on-accent); }
+.btn-primary:hover { background: var(--accent-hover); }
+.btn-secondary { background: var(--surface); color: var(--text); border-color: var(--border); }
+.btn-secondary:hover { border-color: var(--border-strong); background: var(--subtle); }
+.btn-ghost { background: transparent; color: var(--text-2); }
+.btn-ghost:hover { background: var(--subtle); color: var(--text); }
+.btn-sm { height: 30px; padding: 0 10px; font-size: 13px; }
+.btn-block { width: 100%; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+
+.field { display: grid; gap: 6px; }
+.label { font-size: 13px; font-weight: 500; }
+.input {
+  height: 38px; padding: 0 12px; border-radius: var(--r-md);
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  font: 14px var(--font-sans); transition: border-color .15s, box-shadow .15s; width: 100%;
+}
+.input::placeholder { color: var(--text-3); }
+.input:hover { border-color: var(--border-strong); }
+.input:focus { outline: none; border-color: var(--accent); box-shadow: var(--focus); }
+.hint { font-size: 12px; color: var(--text-3); }
+
+.badge {
+  display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 8px;
+  border-radius: 999px; font-size: 12px; font-weight: 500;
+  background: var(--subtle); color: var(--text-2);
+}
+.badge-accent { background: var(--accent-soft); color: var(--accent); }
+.badge-success { background: var(--success-soft); color: var(--success); }
+.badge-danger { background: var(--danger-soft); color: var(--danger); }
+.badge-warning { background: var(--warning-soft); color: var(--warning); }
+.dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); }
+.card-pad { padding: var(--s-5); }
+
+.progress { height: 6px; border-radius: 999px; background: var(--subtle); overflow: hidden; }
+.progress > span { display: block; height: 100%; background: var(--accent); border-radius: inherit; }
+
+.tabs { display: inline-flex; padding: 3px; gap: 2px; border-radius: var(--r-md); background: var(--subtle); }
+.tab { border: 0; background: transparent; color: var(--text-2); height: 28px; padding: 0 12px; border-radius: 6px; font: 500 13px var(--font-sans); cursor: pointer; }
+.tab[aria-selected="true"] { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+
+.icon { width: 16px; height: 16px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ============ DEMO PAGE LAYOUT ============ */
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 var(--s-4); }
+.topbar { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 92%, transparent); border-bottom: 1px solid var(--border); }
+.topbar .wrap { display: flex; align-items: center; gap: var(--s-4); height: 56px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+:root { --logo-bg: var(--accent); --logo-fg: var(--on-accent); }
+.mark { width: 26px; height: 26px; flex: none; display: block; }
+.brand .sub { color: var(--text-2); font-weight: 500; }
+
+/* logo section */
+.logo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--s-4); }
+.logo-card { padding: var(--s-5); display: grid; gap: var(--s-4); align-content: start; }
+.logo-card.picked { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.logo-stage { height: 160px; border-radius: var(--r-md); background: var(--subtle); display: grid; place-items: center; }
+.logo-stage svg { width: 88px; height: 88px; }
+.logo-sizes { display: flex; align-items: flex-end; gap: var(--s-4); }
+.logo-sizes svg { display: block; }
+.logo-sizes span { display: block; text-align: center; margin-top: 4px; }
+.logo-card h4 { font-size: 15px; display: flex; align-items: center; gap: 8px; }
+.logo-card p { font-size: 13px; color: var(--text-2); }
+.lockup { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 18px; letter-spacing: -0.015em; padding: var(--s-4); border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface); }
+.lockup svg { width: 32px; height: 32px; }
+.lockup-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--s-3); margin-top: var(--s-4); }
+.lockup.inverse { background: #111113; border-color: #111113; color: #ececea; --logo-bg: #ececea; --logo-fg: #111113; }
+.lockup.inverse .sub { color: #a5a5a0; }
+.lockup.mono-light { --logo-bg: var(--text); --logo-fg: var(--surface); }
+.topnav { display: flex; gap: 2px; margin-left: var(--s-4); }
+.topnav a { text-decoration: none; color: var(--text-2); padding: 6px 10px; border-radius: 6px; font-size: 13px; font-weight: 500; }
+.topnav a:hover { background: var(--subtle); color: var(--text); }
+.controls { margin-left: auto; display: flex; align-items: center; gap: var(--s-3); }
+.swatches { display: flex; gap: 6px; }
+.sw { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--surface); box-shadow: 0 0 0 1px var(--border-strong); cursor: pointer; padding: 0; }
+.sw[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--text); }
+
+section.block { padding: var(--s-7) 0; border-bottom: 1px solid var(--border); }
+.eyebrow { font-size: 12px; font-weight: 600; color: var(--text-3); text-transform: uppercase; letter-spacing: .06em; margin-bottom: var(--s-2); }
+.h-page { font-size: 32px; line-height: 1.2; letter-spacing: -0.02em; }
+.h-section { font-size: 20px; margin-bottom: var(--s-2); }
+.lede { font-size: 16px; color: var(--text-2); max-width: 62ch; margin-top: var(--s-3); }
+.section-head { margin-bottom: var(--s-5); }
+
+.principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--s-3); margin-top: var(--s-6); }
+.principles .card { padding: var(--s-4); }
+.principles h4 { font-size: 14px; margin-bottom: 4px; }
+.principles p { font-size: 13px; color: var(--text-2); }
+
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); margin-top: var(--s-3); }
+.compare ul { margin: 0; padding-left: 18px; color: var(--text-2); font-size: 13px; display: grid; gap: 4px; }
+.compare h4 { font-size: 13px; margin-bottom: var(--s-2); }
+
+.swatch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--s-3); }
+.swatch { border: 1px solid var(--border); border-radius: var(--r-md); overflow: hidden; background: var(--surface); }
+.swatch .chip { height: 56px; border-bottom: 1px solid var(--border); }
+.swatch .meta { padding: 8px 10px; font-size: 12px; }
+.swatch .meta b { display: block; font-weight: 500; font-size: 13px; }
+
+.type-row { display: grid; grid-template-columns: 120px 1fr; gap: var(--s-4); align-items: baseline; padding: var(--s-3) 0; border-top: 1px solid var(--border); }
+.type-row:first-child { border-top: 0; }
+
+.scale { display: flex; flex-wrap: wrap; gap: var(--s-5); align-items: flex-end; }
+.scale .bar { background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); }
+
+.comp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--s-4); }
+.comp-grid .card { padding: var(--s-5); display: grid; gap: var(--s-4); align-content: start; }
+.comp-title { font-size: 12px; font-weight: 600; color: var(--text-3); text-transform: uppercase; letter-spacing: .06em; }
+.row { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; }
+
+/* screen frames */
+.frame { border: 1px solid var(--border); border-radius: var(--r-lg); overflow: hidden; background: var(--bg); }
+.frame-bar { height: 34px; display: flex; align-items: center; gap: 6px; padding: 0 12px; border-bottom: 1px solid var(--border); background: var(--surface); font-size: 12px; color: var(--text-3); }
+.frame-bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--border-strong); }
+.frame-bar span { margin-left: 8px; }
+.screen-label { display: flex; justify-content: space-between; align-items: baseline; margin: var(--s-6) 0 var(--s-3); }
+.screen-label:first-of-type { margin-top: 0; }
+
+/* sign in */
+.signin { min-height: 520px; display: grid; place-items: center; padding: var(--s-6) var(--s-4); }
+.signin .card { width: 100%; max-width: 380px; padding: var(--s-6); display: grid; gap: var(--s-4); }
+.signin h3 { font-size: 20px; }
+.divider { display: flex; align-items: center; gap: var(--s-3); color: var(--text-3); font-size: 12px; }
+.divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+
+/* app shell */
+.app { display: grid; grid-template-columns: 220px 1fr; min-height: 640px; }
+.side { border-right: 1px solid var(--border); background: var(--surface); padding: var(--s-4) var(--s-3); display: flex; flex-direction: column; gap: 2px; }
+.side .brand { padding: 4px 8px 16px; font-size: 14px; }
+.nav-item { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 6px; color: var(--text-2); font-weight: 500; font-size: 13px; text-decoration: none; cursor: pointer; }
+.nav-item:hover { background: var(--subtle); color: var(--text); }
+.nav-item.active { background: var(--subtle); color: var(--text); }
+.nav-item.active .icon { color: var(--accent); }
+.nav-group { font-size: 11px; font-weight: 600; color: var(--text-3); text-transform: uppercase; letter-spacing: .06em; padding: 16px 10px 6px; }
+.side-foot { margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 10px; border-top: 1px solid var(--border); margin-inline: -12px; margin-bottom: -16px; padding-inline: 22px; }
+.avatar { width: 28px; height: 28px; border-radius: 50%; background: var(--subtle); display: grid; place-items: center; font-size: 12px; font-weight: 600; color: var(--text-2); border: 1px solid var(--border); }
+
+.main { padding: var(--s-6); display: grid; gap: var(--s-5); align-content: start; }
+.main-head { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--s-4); flex-wrap: wrap; }
+.main-head h3 { font-size: 24px; letter-spacing: -0.02em; }
+
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-3); }
+.stat { padding: var(--s-4); }
+.stat .v { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; margin-top: 2px; }
+.stat .d { font-size: 12px; margin-top: 2px; }
+
+.two { display: grid; grid-template-columns: 1.6fr 1fr; gap: var(--s-4); }
+.card-head { display: flex; justify-content: space-between; align-items: center; padding: var(--s-4) var(--s-5); border-bottom: 1px solid var(--border); }
+.card-head h4 { font-size: 14px; }
+.ch-list { list-style: none; margin: 0; padding: 0; }
+.ch-list li { display: grid; grid-template-columns: 1fr 120px 44px; gap: var(--s-4); align-items: center; padding: 12px var(--s-5); border-top: 1px solid var(--border); }
+.ch-list li:first-child { border-top: 0; }
+.ch-list .t { font-weight: 500; }
+.ch-list .s { font-size: 12px; color: var(--text-3); }
+
+.resume { padding: var(--s-5); display: grid; gap: var(--s-3); }
+.weak { list-style: none; margin: 0; padding: 0; }
+.weak li { display: flex; justify-content: space-between; align-items: center; padding: 10px var(--s-5); border-top: 1px solid var(--border); font-size: 13px; }
+
+/* practice */
+.practice { max-width: 720px; margin: 0 auto; padding: var(--s-6) var(--s-4); display: grid; gap: var(--s-5); }
+.q-top { display: flex; justify-content: space-between; align-items: center; gap: var(--s-3); }
+.q-text { font-size: 18px; line-height: 1.5; font-weight: 500; }
+.q-text .m { font-family: var(--font-mono); font-size: 17px; }
+.options { display: grid; gap: var(--s-2); }
+.opt {
+  display: flex; align-items: center; gap: var(--s-3); width: 100%; text-align: left;
+  padding: 12px 14px; border-radius: var(--r-md); border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); font: 15px var(--font-sans); cursor: pointer; transition: border-color .15s, background .15s;
+}
+.opt:hover { border-color: var(--border-strong); }
+.opt .k { width: 24px; height: 24px; border-radius: 6px; border: 1px solid var(--border); display: grid; place-items: center; font-size: 12px; font-weight: 600; color: var(--text-2); flex: none; }
+.opt[aria-checked="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.opt[aria-checked="true"] .k { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.opt.correct { border-color: var(--success); background: var(--success-soft); }
+.opt.correct .k { background: var(--success); border-color: var(--success); color: var(--surface); }
+.opt.wrong { border-color: var(--danger); background: var(--danger-soft); }
+.opt.wrong .k { background: var(--danger); border-color: var(--danger); color: var(--surface); }
+.opt .end { margin-left: auto; font-size: 13px; font-weight: 500; }
+.feedback { border-radius: var(--r-md); padding: var(--s-4); border: 1px solid var(--border); background: var(--surface); display: none; gap: var(--s-2); }
+.feedback.show { display: grid; }
+.feedback .title { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.feedback.ok .title { color: var(--success); }
+.feedback.bad .title { color: var(--danger); }
+.steps { margin: 4px 0 0; padding-left: 18px; color: var(--text-2); display: grid; gap: 2px; }
+.steps .mono { color: var(--text); }
+.q-actions { display: flex; justify-content: space-between; gap: var(--s-2); flex-wrap: wrap; }
+.kbd { font: 500 11px var(--font-mono); padding: 1px 5px; border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 4px; color: var(--text-3); }
+
+footer { padding: var(--s-6) 0 var(--s-7); color: var(--text-3); font-size: 13px; }
+
+@media (max-width: 900px) {
+  .topnav { display: none; }
+  .app { grid-template-columns: 1fr; }
+  .side { display: none; }
+  .main { padding: var(--s-4); }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .two, .compare { grid-template-columns: 1fr; }
+  .ch-list li { grid-template-columns: 1fr 64px 40px; }
+  .type-row { grid-template-columns: 1fr; gap: 4px; }
+  .h-page { font-size: 26px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol>
+  <symbol id="i-cards" viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+
+  <!-- Logo concepts, 32px grid. Colors come from --logo-bg / --logo-fg so they follow theme and accent. -->
+  <symbol id="logo-a" viewBox="0 0 32 32">
+    <rect width="32" height="32" rx="8" style="fill:var(--logo-bg)"/>
+    <g style="stroke:var(--logo-fg);fill:none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9.5 22.5V9.5L16 16.5L22.5 9.5V22.5"/>
+    </g>
+    <g style="fill:var(--logo-fg)">
+      <circle cx="9.5" cy="22.5" r="2.4"/><circle cx="9.5" cy="9.5" r="2.4"/><circle cx="16" cy="16.5" r="2.4"/>
+      <circle cx="22.5" cy="9.5" r="2.4"/><circle cx="22.5" cy="22.5" r="2.4"/>
+    </g>
+  </symbol>
+  <symbol id="logo-b" viewBox="0 0 32 32">
+    <rect width="32" height="32" rx="8" style="fill:var(--logo-bg)"/>
+    <g style="fill:var(--logo-fg)">
+      <rect x="7" y="7" width="8" height="8" rx="2" opacity=".35"/>
+      <rect x="17" y="7" width="8" height="8" rx="2"/>
+      <rect x="7" y="17" width="8" height="8" rx="2"/>
+      <rect x="17" y="17" width="8" height="8" rx="2" opacity=".35"/>
+    </g>
+  </symbol>
+  <symbol id="logo-c" viewBox="0 0 32 32">
+    <rect width="32" height="32" rx="8" style="fill:var(--logo-bg)"/>
+    <path d="M8.5 16.5L14 22L23.5 10" style="stroke:var(--logo-fg);fill:none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <g style="fill:var(--logo-fg)"><circle cx="8.5" cy="16.5" r="2.4"/><circle cx="14" cy="22" r="2.4"/><circle cx="23.5" cy="10" r="2.4"/></g>
+  </symbol>
+</svg>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand"><svg class="mark"><use href="#logo-a"/></svg><span>MFC <span class="sub">Exam Studio</span></span></div>
+    <nav class="topnav">
+      <a href="#principles">Principles</a>
+      <a href="#logo">Logo</a>
+      <a href="#tokens">Tokens</a>
+      <a href="#components">Components</a>
+      <a href="#screens">Screens</a>
+    </nav>
+    <div class="controls">
+      <div class="swatches" role="group" aria-label="Accent color">
+        <button class="sw" data-a="ink" aria-pressed="true" title="Ink blue" style="background:#2f5bd3"></button>
+        <button class="sw" data-a="teal" aria-pressed="false" title="Teal" style="background:#0d7480"></button>
+        <button class="sw" data-a="plum" aria-pressed="false" title="Plum" style="background:#6b47c2"></button>
+      </div>
+      <button class="btn btn-secondary btn-sm" id="themeBtn" aria-label="Toggle dark mode">
+        <svg class="icon"><use href="#i-moon"/></svg><span>Dark</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- Intro -->
+  <section class="block" id="principles">
+    <div class="eyebrow">Design proposal · v1</div>
+    <h1 class="h-page">Study Desk: a calmer UI for exam prep</h1>
+    <p class="lede">A quiet, readable interface that lets the math take the spotlight. Flat surfaces, one accent color, and clear right or wrong feedback. Nothing glows, floats or shimmers.</p>
+
+    <div class="principles">
+      <div class="card"><h4>One accent, used sparingly</h4><p>Color marks what you can act on and where you are. Everything else is neutral.</p></div>
+      <div class="card"><h4>Flat and bordered</h4><p>1px borders instead of shadows, blur and gradients. Shadows only on things that pop over the page.</p></div>
+      <div class="card"><h4>Content first</h4><p>Questions and solutions get the biggest text and the most space. Navigation stays small and grey.</p></div>
+      <div class="card"><h4>Honest feedback</h4><p>Green means correct, red means wrong, amber means review it. No other meanings for those colors.</p></div>
+    </div>
+
+    <div class="compare">
+      <div class="card card-pad">
+        <h4>Removed from the current UI</h4>
+        <ul>
+          <li>Indigo to violet gradients and blurred glow blobs</li>
+          <li>Glass blur on the top bar and the dotted grid canvas</li>
+          <li>4 palettes (Paper, Obsidian, Forest, Indigo), now 1 light and 1 dark</li>
+          <li>Extra-bold display font and uppercase pill labels everywhere</li>
+        </ul>
+      </div>
+      <div class="card card-pad">
+        <h4>Kept</h4>
+        <ul>
+          <li>Inter for text, JetBrains Mono for numbers and math</li>
+          <li>Lucide-style line icons, Tailwind under the hood</li>
+          <li>Dark mode that follows the system, with a manual switch</li>
+          <li>All features and pages, only the look changes</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Logo -->
+  <section class="block" id="logo">
+    <div class="section-head">
+      <div class="eyebrow">Identity</div>
+      <h2 class="h-section">Logo</h2>
+      <p class="muted">Three marks drawn on a 32px grid, so they stay sharp down to a 16px browser tab. Each follows the accent and dark mode. Press "Use this" to put one in the header and screens.</p>
+    </div>
+
+    <div class="logo-grid">
+      <div class="card logo-card picked" data-logo="a">
+        <div class="logo-stage"><svg><use href="#logo-a"/></svg></div>
+        <div>
+          <h4>A · Graph M <span class="badge badge-accent">Recommended</span></h4>
+          <p style="margin-top:4px">Five nodes and four edges draw an M: the course initial, built from the graphs and paths you study in Ch. 10–11.</p>
+        </div>
+        <div class="logo-sizes">
+          <div><svg width="16" height="16"><use href="#logo-a"/></svg><span class="hint mono">16</span></div>
+          <div><svg width="24" height="24"><use href="#logo-a"/></svg><span class="hint mono">24</span></div>
+          <div><svg width="32" height="32"><use href="#logo-a"/></svg><span class="hint mono">32</span></div>
+          <div><svg width="48" height="48"><use href="#logo-a"/></svg><span class="hint mono">48</span></div>
+        </div>
+        <button class="btn btn-secondary btn-sm" style="justify-self:start" data-use="a">In use</button>
+      </div>
+
+      <div class="card logo-card" data-logo="b">
+        <div class="logo-stage"><svg><use href="#logo-b"/></svg></div>
+        <div>
+          <h4>B · Truth grid</h4>
+          <p style="margin-top:4px">A 2×2 cell grid with two cells lit, like a Karnaugh map or a 0–1 relation matrix. The most abstract and quiet of the three.</p>
+        </div>
+        <div class="logo-sizes">
+          <div><svg width="16" height="16"><use href="#logo-b"/></svg><span class="hint mono">16</span></div>
+          <div><svg width="24" height="24"><use href="#logo-b"/></svg><span class="hint mono">24</span></div>
+          <div><svg width="32" height="32"><use href="#logo-b"/></svg><span class="hint mono">32</span></div>
+          <div><svg width="48" height="48"><use href="#logo-b"/></svg><span class="hint mono">48</span></div>
+        </div>
+        <button class="btn btn-secondary btn-sm" style="justify-self:start" data-use="b">Use this</button>
+      </div>
+
+      <div class="card logo-card" data-logo="c">
+        <div class="logo-stage"><svg><use href="#logo-c"/></svg></div>
+        <div>
+          <h4>C · Checked path</h4>
+          <p style="margin-top:4px">A check mark drawn as a path through three nodes. Says "practice until it's right". The friendliest of the three.</p>
+        </div>
+        <div class="logo-sizes">
+          <div><svg width="16" height="16"><use href="#logo-c"/></svg><span class="hint mono">16</span></div>
+          <div><svg width="24" height="24"><use href="#logo-c"/></svg><span class="hint mono">24</span></div>
+          <div><svg width="32" height="32"><use href="#logo-c"/></svg><span class="hint mono">32</span></div>
+          <div><svg width="48" height="48"><use href="#logo-c"/></svg><span class="hint mono">48</span></div>
+        </div>
+        <button class="btn btn-secondary btn-sm" style="justify-self:start" data-use="c">Use this</button>
+      </div>
+    </div>
+
+    <div class="lockup-row">
+      <div class="lockup"><svg class="lockup-mark"><use href="#logo-a"/></svg><span>MFC <span class="sub">Exam Studio</span></span></div>
+      <div class="lockup mono-light"><svg class="lockup-mark"><use href="#logo-a"/></svg><span>MFC <span class="sub">Exam Studio</span></span></div>
+      <div class="lockup inverse"><svg class="lockup-mark"><use href="#logo-a"/></svg><span>MFC <span class="sub">Exam Studio</span></span></div>
+    </div>
+    <p class="hint" style="margin-top:var(--s-2)">Lockups: accent, monochrome, and on a dark background. "MFC" in semibold, "Exam Studio" in the secondary text color.</p>
+  </section>
+
+  <!-- Tokens -->
+  <section class="block" id="tokens">
+    <div class="section-head">
+      <div class="eyebrow">Foundations</div>
+      <h2 class="h-section">Tokens</h2>
+      <p class="muted">Every color, size and radius in the app comes from this short list. Switch dark mode or the accent above to see them change.</p>
+    </div>
+
+    <div class="swatch-grid" id="swatches"></div>
+
+    <div class="card card-pad" style="margin-top:var(--s-5)">
+      <div class="type-row"><span class="faint mono">32 / 600</span><span style="font-size:32px;font-weight:600;letter-spacing:-.02em;line-height:1.2">Final exam in 12 days</span></div>
+      <div class="type-row"><span class="faint mono">24 / 600</span><span style="font-size:24px;font-weight:600;letter-spacing:-.02em">Number theory and cryptography</span></div>
+      <div class="type-row"><span class="faint mono">18 / 500</span><span style="font-size:18px;font-weight:500">Compute 7<sup>13</sup> mod 11 using repeated squaring.</span></div>
+      <div class="type-row"><span class="faint mono">14 / 400</span><span>Body text. Readable at a glance, comfortable for long study sessions, with a 1.55 line height.</span></div>
+      <div class="type-row"><span class="faint mono">12 / 500</span><span style="font-size:12px;font-weight:500" class="muted">Labels, captions and helper text</span></div>
+      <div class="type-row"><span class="faint mono">Mono 14</span><span class="mono">gcd(252, 198) = 18 · 7² ≡ 5 (mod 11)</span></div>
+    </div>
+
+    <div class="comp-grid" style="margin-top:var(--s-4)">
+      <div class="card">
+        <div class="comp-title">Radius</div>
+        <div class="row" style="gap:var(--s-5)">
+          <div style="text-align:center"><div style="width:56px;height:56px;border-radius:var(--r-sm);background:var(--accent-soft);border:1px solid var(--border-strong)"></div><div class="hint mono" style="margin-top:6px">sm 6</div></div>
+          <div style="text-align:center"><div style="width:56px;height:56px;border-radius:var(--r-md);background:var(--accent-soft);border:1px solid var(--border-strong)"></div><div class="hint mono" style="margin-top:6px">md 8</div></div>
+          <div style="text-align:center"><div style="width:56px;height:56px;border-radius:var(--r-lg);background:var(--accent-soft);border:1px solid var(--border-strong)"></div><div class="hint mono" style="margin-top:6px">lg 12</div></div>
+        </div>
+        <p class="hint">Small for tags, medium for buttons and inputs, large for cards.</p>
+      </div>
+      <div class="card">
+        <div class="comp-title">Spacing (4px grid)</div>
+        <div class="scale" id="spacing"></div>
+        <p class="hint">4, 8, 12, 16, 24, 32, 48. Nothing in between.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Components -->
+  <section class="block" id="components">
+    <div class="section-head">
+      <div class="eyebrow">Building blocks</div>
+      <h2 class="h-section">Components</h2>
+    </div>
+    <div class="comp-grid">
+      <div class="card">
+        <div class="comp-title">Buttons</div>
+        <div class="row">
+          <button class="btn btn-primary">Start practice</button>
+          <button class="btn btn-secondary">View solution</button>
+          <button class="btn btn-ghost">Skip</button>
+        </div>
+        <div class="row">
+          <button class="btn btn-primary btn-sm">Resume</button>
+          <button class="btn btn-secondary btn-sm"><svg class="icon"><use href="#i-search"/></svg>Search</button>
+          <button class="btn btn-primary btn-sm" disabled>Submitted</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="comp-title">Inputs</div>
+        <div class="field">
+          <label class="label" for="c-email">Student email</label>
+          <input class="input" id="c-email" placeholder="name@st.example.edu">
+          <span class="hint">Use the email your class rep added.</span>
+        </div>
+        <div class="field">
+          <label class="label" for="c-ans">Your answer</label>
+          <input class="input mono" id="c-ans" value="x ≡ 23 (mod 30)">
+        </div>
+      </div>
+      <div class="card">
+        <div class="comp-title">Badges and progress</div>
+        <div class="row">
+          <span class="badge">Ch. 9</span>
+          <span class="badge badge-accent">In progress</span>
+          <span class="badge badge-success"><span class="dot"></span>Correct</span>
+          <span class="badge badge-danger"><span class="dot"></span>Wrong</span>
+          <span class="badge badge-warning"><span class="dot"></span>Review</span>
+        </div>
+        <div class="field">
+          <div class="row" style="justify-content:space-between"><span class="label">Relations and posets</span><span class="mono faint" style="font-size:12px">45%</span></div>
+          <div class="progress"><span style="width:45%"></span></div>
+        </div>
+        <div class="tabs" role="tablist">
+          <button class="tab" role="tab" aria-selected="true">Practice</button>
+          <button class="tab" role="tab" aria-selected="false">Theory</button>
+          <button class="tab" role="tab" aria-selected="false">Examples</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Screens -->
+  <section class="block" id="screens">
+    <div class="section-head">
+      <div class="eyebrow">In context</div>
+      <h2 class="h-section">Screens</h2>
+      <p class="muted">Three key screens, built only from the tokens and components above. The practice question is clickable.</p>
+    </div>
+
+    <!-- Sign in -->
+    <div class="screen-label"><h3 style="font-size:16px">1. Sign in</h3><span class="hint">First thing classmates see</span></div>
+    <div class="frame">
+      <div class="frame-bar"><i></i><i></i><i></i><span>mfc-exam-studio / sign-in</span></div>
+      <div class="signin">
+        <form class="card" onsubmit="return false">
+          <div class="brand"><svg class="mark"><use href="#logo-a"/></svg><span>MFC <span class="sub">Exam Studio</span></span></div>
+          <div>
+            <h3>Sign in to study</h3>
+            <p class="muted" style="margin-top:4px">Practice, mock exams and notes for Mathematics for Computing.</p>
+          </div>
+          <div class="field">
+            <label class="label" for="s-email">Student email</label>
+            <input class="input" id="s-email" type="email" placeholder="name@st.example.edu" autocomplete="off">
+          </div>
+          <div class="field">
+            <label class="label" for="s-code">Access code</label>
+            <input class="input mono" id="s-code" placeholder="6-digit code" autocomplete="off">
+            <span class="hint">Ask your class rep if you don't have one.</span>
+          </div>
+          <button class="btn btn-primary btn-block">Continue</button>
+          <div class="divider">or</div>
+          <button class="btn btn-secondary btn-block">Continue with Google</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="screen-label"><h3 style="font-size:16px">2. Dashboard</h3><span class="hint">Where am I, what's next</span></div>
+    <div class="frame">
+      <div class="frame-bar"><i></i><i></i><i></i><span>mfc-exam-studio / dashboard</span></div>
+      <div class="app">
+        <aside class="side">
+          <div class="brand"><svg class="mark"><use href="#logo-a"/></svg><span>MFC <span class="sub">Exam Studio</span></span></div>
+          <a class="nav-item active"><svg class="icon"><use href="#i-home"/></svg>Dashboard</a>
+          <a class="nav-item"><svg class="icon"><use href="#i-pen"/></svg>Practice</a>
+          <a class="nav-item"><svg class="icon"><use href="#i-clock"/></svg>Mock exam</a>
+          <a class="nav-item"><svg class="icon"><use href="#i-book"/></svg>Notes</a>
+          <a class="nav-item"><svg class="icon"><use href="#i-cards"/></svg>Flashcards</a>
+          <div class="nav-group">Class</div>
+          <a class="nav-item"><svg class="icon"><use href="#i-users"/></svg>Study rooms</a>
+          <div class="side-foot"><span class="avatar">AN</span><div style="font-size:13px;line-height:1.3"><div style="font-weight:500">An Tran</div><div class="faint" style="font-size:12px">Group 3</div></div></div>
+        </aside>
+        <div class="main">
+          <div class="main-head">
+            <div>
+              <p class="muted">Thursday, 4 December</p>
+              <h3>Good evening, An</h3>
+            </div>
+            <button class="btn btn-secondary btn-sm"><svg class="icon"><use href="#i-search"/></svg>Search <span class="kbd">Ctrl K</span></button>
+          </div>
+
+          <div class="stats">
+            <div class="card stat"><div class="faint" style="font-size:12px;font-weight:500">Final exam</div><div class="v">12 days</div><div class="d muted">Tue, 16 Dec</div></div>
+            <div class="card stat"><div class="faint" style="font-size:12px;font-weight:500">Questions done</div><div class="v mono">184</div><div class="d" style="color:var(--success)">+23 this week</div></div>
+            <div class="card stat"><div class="faint" style="font-size:12px;font-weight:500">Accuracy</div><div class="v mono">76%</div><div class="d muted">Last 50 answers</div></div>
+            <div class="card stat"><div class="faint" style="font-size:12px;font-weight:500">Streak</div><div class="v">5 days</div><div class="d muted">Best: 9 days</div></div>
+          </div>
+
+          <div class="two">
+            <div class="card">
+              <div class="card-head"><h4>Chapters</h4><span class="hint">Mastery</span></div>
+              <ul class="ch-list">
+                <li><div><div class="t">Logic and proofs</div><div class="s">Ch. 1 · 42 questions</div></div><div class="progress"><span style="width:82%"></span></div><span class="mono faint" style="font-size:12px;text-align:right">82%</span></li>
+                <li><div><div class="t">Number theory and cryptography</div><div class="s">Ch. 4 · 56 questions</div></div><div class="progress"><span style="width:64%"></span></div><span class="mono faint" style="font-size:12px;text-align:right">64%</span></li>
+                <li><div><div class="t">Relations and posets</div><div class="s">Ch. 9 · 38 questions</div></div><div class="progress"><span style="width:45%"></span></div><span class="mono faint" style="font-size:12px;text-align:right">45%</span></li>
+                <li><div><div class="t">Graphs and trees</div><div class="s">Ch. 10–11 · 48 questions</div></div><div class="progress"><span style="width:30%"></span></div><span class="mono faint" style="font-size:12px;text-align:right">30%</span></li>
+                <li><div><div class="t">Boolean algebra</div><div class="s">Ch. 12 · 24 questions</div></div><div class="progress"><span style="width:12%"></span></div><span class="mono faint" style="font-size:12px;text-align:right">12%</span></li>
+              </ul>
+            </div>
+            <div style="display:grid;gap:var(--s-4);align-content:start">
+              <div class="card resume">
+                <span class="badge badge-accent" style="justify-self:start">Continue</span>
+                <div><div style="font-weight:600">Modular exponentiation</div><div class="muted" style="font-size:13px">Ch. 4 · question 3 of 10</div></div>
+                <div class="progress"><span style="width:30%"></span></div>
+                <button class="btn btn-primary" style="justify-self:start">Resume<svg class="icon"><use href="#i-arrow"/></svg></button>
+              </div>
+              <div class="card">
+                <div class="card-head"><h4>Needs review</h4><span class="badge badge-warning">3</span></div>
+                <ul class="weak">
+                  <li><span>Warshall's algorithm</span><a class="faint" href="#screens" style="text-decoration:none">Practice →</a></li>
+                  <li><span>Chinese remainder theorem</span><a class="faint" href="#screens" style="text-decoration:none">Practice →</a></li>
+                  <li><span>Karnaugh map grouping</span><a class="faint" href="#screens" style="text-decoration:none">Practice →</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Practice -->
+    <div class="screen-label"><h3 style="font-size:16px">3. Practice question</h3><span class="hint">Pick an answer, then check it</span></div>
+    <div class="frame">
+      <div class="frame-bar"><i></i><i></i><i></i><span>mfc-exam-studio / practice / ch4</span></div>
+      <div class="practice">
+        <div class="q-top">
+          <div class="row"><span class="badge">Ch. 4</span><span class="muted" style="font-size:13px">Modular exponentiation</span></div>
+          <span class="mono faint" style="font-size:13px">3 / 10</span>
+        </div>
+        <div class="progress"><span style="width:30%"></span></div>
+
+        <p class="q-text">Compute <span class="m">7<sup>13</sup> mod 11</span> using repeated squaring.</p>
+
+        <div class="options" role="radiogroup" id="opts">
+          <button class="opt" role="radio" aria-checked="false" data-v="2"><span class="k">A</span><span class="mono">2</span></button>
+          <button class="opt" role="radio" aria-checked="false" data-v="5"><span class="k">B</span><span class="mono">5</span></button>
+          <button class="opt" role="radio" aria-checked="false" data-v="7"><span class="k">C</span><span class="mono">7</span></button>
+          <button class="opt" role="radio" aria-checked="false" data-v="9"><span class="k">D</span><span class="mono">9</span></button>
+        </div>
+
+        <div class="feedback" id="fb" aria-live="polite">
+          <div class="title" id="fbTitle"></div>
+          <ol class="steps">
+            <li>13 = 8 + 4 + 1 in binary: <span class="mono">1101₂</span></li>
+            <li><span class="mono">7¹ ≡ 7</span>, <span class="mono">7² ≡ 49 ≡ 5</span>, <span class="mono">7⁴ ≡ 25 ≡ 3</span>, <span class="mono">7⁸ ≡ 9</span> (mod 11)</li>
+            <li><span class="mono">7¹³ ≡ 9 · 3 · 7 = 189 ≡ 2</span> (mod 11)</li>
+          </ol>
+        </div>
+
+        <div class="q-actions">
+          <button class="btn btn-ghost" id="hintBtn"><svg class="icon"><use href="#i-bulb"/></svg>Hint</button>
+          <div class="row">
+            <button class="btn btn-secondary" id="resetBtn">Try again</button>
+            <button class="btn btn-primary" id="checkBtn" disabled>Check answer</button>
+          </div>
+        </div>
+        <p class="hint" id="hintText" hidden>Write 13 in binary, then square 7 three times, reducing mod 11 each step.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>Design preview for MFC Exam Studio. Nothing in the app has changed yet.</footer>
+</main>
+
+<script>
+(function () {
+  var root = document.documentElement;
+
+  // theme toggle
+  var themeBtn = document.getElementById('themeBtn');
+  function isDark() {
+    var t = root.getAttribute('data-theme');
+    return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+  function syncThemeBtn() {
+    var d = isDark();
+    themeBtn.querySelector('use').setAttribute('href', d ? '#i-sun' : '#i-moon');
+    themeBtn.querySelector('span').textContent = d ? 'Light' : 'Dark';
+    renderSwatches();
+  }
+  themeBtn.addEventListener('click', function () {
+    root.setAttribute('data-theme', isDark() ? 'light' : 'dark');
+    syncThemeBtn();
+  });
+
+  // accent
+  document.querySelectorAll('.sw').forEach(function (b) {
+    b.addEventListener('click', function () {
+      root.setAttribute('data-accent', b.dataset.a);
+      document.querySelectorAll('.sw').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      renderSwatches();
+    });
+  });
+
+  // token swatches, read live from CSS so they always match
+  var TOKENS = [
+    ['--bg', 'Background'], ['--surface', 'Surface'], ['--subtle', 'Subtle'],
+    ['--border', 'Border'], ['--text', 'Text'], ['--text-2', 'Text secondary'],
+    ['--accent', 'Accent'], ['--success', 'Correct'], ['--danger', 'Wrong'], ['--warning', 'Review']
+  ];
+  function renderSwatches() {
+    var cs = getComputedStyle(root);
+    document.getElementById('swatches').innerHTML = TOKENS.map(function (t) {
+      return '<div class="swatch"><div class="chip" style="background:var(' + t[0] + ')"></div>' +
+        '<div class="meta"><b>' + t[1] + '</b><span class="mono faint">' + t[0] + ' ' + cs.getPropertyValue(t[0]).trim() + '</span></div></div>';
+    }).join('');
+  }
+
+  // spacing scale
+  document.getElementById('spacing').innerHTML = [4, 8, 12, 16, 24, 32, 48].map(function (n) {
+    return '<div style="text-align:center"><div class="bar" style="width:' + n + 'px;height:' + n + 'px;border-radius:3px"></div><div class="hint mono" style="margin-top:6px">' + n + '</div></div>';
+  }).join('');
+
+  // practice question
+  var opts = document.querySelectorAll('.opt');
+  var checkBtn = document.getElementById('checkBtn');
+  var fb = document.getElementById('fb');
+  var fbTitle = document.getElementById('fbTitle');
+  var picked = null, locked = false;
+  opts.forEach(function (o) {
+    o.addEventListener('click', function () {
+      if (locked) return;
+      picked = o;
+      opts.forEach(function (x) { x.setAttribute('aria-checked', String(x === o)); });
+      checkBtn.disabled = false;
+    });
+  });
+  checkBtn.addEventListener('click', function () {
+    if (!picked) return;
+    locked = true; checkBtn.disabled = true;
+    var right = picked.dataset.v === '2';
+    opts.forEach(function (x) {
+      x.setAttribute('aria-checked', 'false');
+      if (x.dataset.v === '2') { x.classList.add('correct'); x.insertAdjacentHTML('beforeend', '<span class="end" style="color:var(--success)">Correct answer</span>'); }
+      else if (x === picked) { x.classList.add('wrong'); x.insertAdjacentHTML('beforeend', '<span class="end" style="color:var(--danger)">Your answer</span>'); }
+    });
+    fb.className = 'feedback show ' + (right ? 'ok' : 'bad');
+    fbTitle.innerHTML = right
+      ? '<svg class="icon"><use href="#i-check"/></svg>Correct. Here is the working:'
+      : '<svg class="icon"><use href="#i-x"/></svg>Not quite. The answer is 2:';
+  });
+  document.getElementById('resetBtn').addEventListener('click', function () {
+    locked = false; picked = null; checkBtn.disabled = true; fb.className = 'feedback';
+    opts.forEach(function (x) { x.className = 'opt'; x.setAttribute('aria-checked', 'false'); var e = x.querySelector('.end'); if (e) e.remove(); });
+  });
+  document.getElementById('hintBtn').addEventListener('click', function () {
+    var h = document.getElementById('hintText'); h.hidden = !h.hidden;
+  });
+
+  // logo picker: swaps the mark everywhere except inside the concept cards
+  document.querySelectorAll('[data-use]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var id = b.dataset.use;
+      document.querySelectorAll('.mark use, .lockup-mark use').forEach(function (u) { u.setAttribute('href', '#logo-' + id); });
+      document.querySelectorAll('.logo-card').forEach(function (c) { c.classList.toggle('picked', c.dataset.logo === id); });
+      document.querySelectorAll('[data-use]').forEach(function (x) { x.textContent = x === b ? 'In use' : 'Use this'; });
+    });
+  });
+
+  syncThemeBtn();
+})();
+</script>
+</body>
+</html>
