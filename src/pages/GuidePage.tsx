@@ -56,7 +56,7 @@ export const GuidePage: React.FC<GuidePageProps> = ({
           <div className="space-y-1.5 max-w-2xl">
             <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-400 text-slate-950">
               <Compass className="w-3.5 h-3.5" />
-              {bi ? 'HƯỚNG DẪN ĐẦY ĐỦ · STUDIO 5.0' : 'COMPLETE GUIDE · STUDIO 5.0'}
+              {bi ? 'HƯỚNG DẪN ĐẦY ĐỦ · STUDIO 6.0' : 'COMPLETE GUIDE · STUDIO 6.0'}
             </span>
             <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
               {bi
@@ -65,8 +65,8 @@ export const GuidePage: React.FC<GuidePageProps> = ({
             </h1>
             <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
               {bi
-                ? 'Cập nhật Studio 5.0: Top Command Bar, 4 bảng màu (Obsidian, Paper, Forest, Indigo), Study Rooms thi nhóm trực tiếp, Smart Focus Drill, Exam Calc, Flashcards & My Deck, AI Tutor (có Key & No-Key) cùng 3 phòng lab.'
-                : 'Updated Studio 5.0 walkthrough: Top Command Bar + 4 live palettes, Live Study Rooms, Smart Focus Drills, Show-Your-Work Exam Calc, Quick & Custom Flashcards, Built-in Gemini AI & Auto-Fill, plus all 3 course studios.'}
+                ? 'Cập nhật Studio 6.0: giao diện Study Desk tối giản, chế độ Sáng/Tối, Top Command Bar, Study Rooms thi nhóm trực tiếp, Smart Focus Drill, Exam Calc, Flashcards & My Deck, AI Tutor (có Key & No-Key) cùng 3 phòng lab.'
+                : 'Updated Studio 6.0 walkthrough: calm Study Desk design with Light/Dark themes, Top Command Bar, Live Study Rooms, Smart Focus Drills, Show-Your-Work Exam Calc, Quick & Custom Flashcards, Built-in Gemini AI & Auto-Fill, plus all 3 course studios.'}
             </p>
           </div>
           <button

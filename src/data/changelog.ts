@@ -7,9 +7,26 @@ export interface ChangelogEntry {
   items: Array<{ en: string; vi: string }>;
 }
 
-export const LATEST_UPDATE_ID = 'v5.2';
+export const LATEST_UPDATE_ID = 'v6.0';
 
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
+  {
+    id: 'v6.0',
+    version: 'v6.0',
+    date: 'Dec 2026',
+    title: 'Studio 6.0: Calm Study Desk Design & New Graph M Logo',
+    titleVi: 'Studio 6.0: Giao Diện Study Desk Tối Giản & Logo Graph M Mới',
+    items: [
+      {
+        en: 'A quieter, easier-to-read look: one ink-blue accent, flat bordered cards, no glowing gradients or glass blur, and clearer headings, so the math gets your full attention.',
+        vi: 'Giao diện gọn và dễ đọc hơn: một màu nhấn xanh mực, thẻ phẳng có viền, bỏ hiệu ứng phát sáng và kính mờ, tiêu đề rõ ràng hơn để bạn tập trung vào bài toán.',
+      },
+      {
+        en: 'Themes are now simply Light and Dark (Forest and Indigo were retired; your light/dark choice is kept). New Graph M logo: five nodes and four edges drawn as an M.',
+        vi: 'Chỉ còn 2 chế độ Sáng và Tối (bỏ Forest và Indigo, lựa chọn sáng/tối của bạn được giữ nguyên). Logo Graph M mới: 5 đỉnh và 4 cạnh tạo thành chữ M.',
+      },
+    ],
+  },
   {
     id: 'v5.2',
     version: 'v5.2',

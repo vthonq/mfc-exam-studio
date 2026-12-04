@@ -418,7 +418,7 @@ export const Layout: React.FC<LayoutProps> = ({
                 <div className="font-display font-bold text-sm tracking-tight truncate flex items-center gap-1.5">
                   <span>Exam Studio</span>
                   <span className="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-indigo-500/12 text-indigo-600 dark:text-indigo-300 ring-1 ring-indigo-500/20">
-                    5.0
+                    6.0
                   </span>
                 </div>
                 <div className="text-[10px] text-slate-500 dark:text-slate-400 truncate">
@@ -507,7 +507,7 @@ export const Layout: React.FC<LayoutProps> = ({
               title="Quick Formula & Custom Flashcards"
             >
               <span className="flex items-center gap-2">
-                <Layers className="w-4 h-4 text-sky-500 shrink-0" />
+                <Layers className="w-4 h-4 text-slate-500 dark:text-slate-400 shrink-0" />
                 {!collapsed && <span>Flashcards</span>}
               </span>
               {!collapsed && <span className="text-[10px] font-mono text-slate-400">SRS</span>}
@@ -521,7 +521,7 @@ export const Layout: React.FC<LayoutProps> = ({
               title="2-Page A4 Cheat-Sheet Builder"
             >
               <span className="flex items-center gap-2">
-                <Printer className="w-4 h-4 text-amber-500 shrink-0" />
+                <Printer className="w-4 h-4 text-slate-500 dark:text-slate-400 shrink-0" />
                 {!collapsed && <span>A4 Sheet Builder</span>}
               </span>
               {!collapsed && <span className="text-[10px] font-mono text-slate-400">PDF</span>}
@@ -533,13 +533,13 @@ export const Layout: React.FC<LayoutProps> = ({
                 collapsed ? 'justify-center px-2 py-2' : 'justify-between px-2.5 py-1.5'
               } rounded-xl text-xs transition-colors cursor-pointer ${
                 isGuide
-                  ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300 font-semibold ring-1 ring-amber-500/30'
+                  ? 'bg-indigo-500/12 text-indigo-600 dark:text-indigo-300 font-semibold ring-1 ring-indigo-500/25'
                   : 'text-slate-600 dark:text-slate-300 font-medium hover:bg-slate-100/80 dark:hover:bg-white/[0.05]'
               }`}
               title="Study Guide (Hướng dẫn 3 môn)"
             >
               <span className="flex items-center gap-2">
-                <Compass className="w-4 h-4 text-amber-500 shrink-0" />
+                <Compass className="w-4 h-4 text-slate-500 dark:text-slate-400 shrink-0" />
                 {!collapsed && <span>Study Guide</span>}
               </span>
               {!collapsed && <span className="text-[10px] font-mono text-slate-400">VI</span>}
@@ -553,7 +553,7 @@ export const Layout: React.FC<LayoutProps> = ({
               title="Open My Gemini AI Tutor"
             >
               <span className="flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-indigo-500 shrink-0" />
+                <Sparkles className="w-4 h-4 text-slate-500 dark:text-slate-400 shrink-0" />
                 {!collapsed && <span>My Gemini AI</span>}
               </span>
               {!collapsed && (
@@ -575,7 +575,7 @@ export const Layout: React.FC<LayoutProps> = ({
                 title="Open Admin Panel"
               >
                 <span className="flex items-center gap-2">
-                  <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0" />
+                  <ShieldCheck className="w-4 h-4 text-slate-500 dark:text-slate-400 shrink-0" />
                   {!collapsed && <span>Admin Panel</span>}
                 </span>
                 {!collapsed && (
@@ -727,7 +727,7 @@ export const Layout: React.FC<LayoutProps> = ({
               <div className="font-display font-bold text-sm truncate flex items-center gap-1.5">
                 <span>Exam Studio</span>
                 <span className="text-[9px] font-mono px-1 py-0.2 rounded bg-indigo-500/12 text-indigo-500 font-bold">
-                  5.0
+                  6.0
                 </span>
               </div>
             </div>
@@ -749,7 +749,7 @@ export const Layout: React.FC<LayoutProps> = ({
               title={`Theme: ${activePaletteMeta.name} (tap to cycle)`}
               aria-label="Cycle Studio Palette"
             >
-              <Palette className="w-4 h-4 text-indigo-500" />
+              <Palette className="w-4 h-4 text-slate-500 dark:text-slate-400" />
             </button>
             <button
               onClick={() => {
@@ -759,7 +759,7 @@ export const Layout: React.FC<LayoutProps> = ({
               className="relative p-2 rounded-xl border border-slate-200/80 dark:border-white/[0.08] bg-white/60 dark:bg-white/[0.04]"
               aria-label="Review Bank"
             >
-              <BookmarkCheck className="w-4 h-4 text-rose-500" />
+              <BookmarkCheck className="w-4 h-4 text-slate-500 dark:text-slate-400" />
               {progress.mistakes.length > 0 && (
                 <span className="absolute -top-1 -right-1 text-[9px] font-bold px-1 rounded-full bg-rose-500 text-white leading-tight tabular-nums">
                   {progress.mistakes.length}
@@ -936,7 +936,7 @@ export const Layout: React.FC<LayoutProps> = ({
               className="w-full px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-white/[0.05] text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-white/[0.08] flex items-center justify-between"
             >
               <span className="flex items-center gap-2">
-                <Layers className="w-4 h-4 text-sky-500" />
+                <Layers className="w-4 h-4 text-slate-500 dark:text-slate-400" />
                 SM-2 Flashcards &amp; My Deck
               </span>
               <span className="text-[10px] font-mono text-slate-400">SRS</span>
@@ -950,7 +950,7 @@ export const Layout: React.FC<LayoutProps> = ({
               className="w-full px-3 py-2 rounded-xl text-xs font-semibold bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/25 flex items-center justify-between"
             >
               <span className="flex items-center gap-2">
-                <Printer className="w-4 h-4 text-amber-500" />
+                <Printer className="w-4 h-4 text-slate-500 dark:text-slate-400" />
                 2-Page A4 Cheat-Sheet Builder
               </span>
               <span className="text-[10px] font-mono text-amber-500">PDF</span>
@@ -1174,12 +1174,12 @@ export const Layout: React.FC<LayoutProps> = ({
                 setRoomsCodeOverride(null);
                 setRoomsOpen(true);
               }}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-emerald-500/25 bg-emerald-500/10 hover:bg-emerald-500/18 text-emerald-700 dark:text-emerald-300 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-slate-200/80 dark:border-white/[0.08] bg-white/60 dark:bg-white/[0.04] hover:bg-slate-100 dark:hover:bg-white/[0.08] text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
               title="Open Live Class Study Rooms"
             >
               <Users className="w-3.5 h-3.5" />
               <span className="hidden xl:inline">Rooms</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true" />
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
             </button>
 
             <button
@@ -1191,10 +1191,10 @@ export const Layout: React.FC<LayoutProps> = ({
               className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-slate-200/80 dark:border-white/[0.08] bg-white/60 dark:bg-white/[0.04] hover:bg-slate-100 dark:hover:bg-white/[0.08] text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
               title="Today's Smart Focus Drill"
             >
-              <Target className="w-3.5 h-3.5 text-amber-500" />
+              <Target className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
               <span className="hidden xl:inline">Focus</span>
               {(progress.studyStreak?.count ?? 0) > 0 && (
-                <span className="text-[10px] font-mono text-amber-500 font-bold tabular-nums">
+                <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400 font-bold tabular-nums">
                   {progress.studyStreak?.count}d
                 </span>
               )}
@@ -1207,7 +1207,7 @@ export const Layout: React.FC<LayoutProps> = ({
               title="Mistakes & Review Bank"
               aria-label="Mistakes & Review Bank"
             >
-              <BookmarkCheck className="w-4 h-4 text-rose-500" />
+              <BookmarkCheck className="w-4 h-4 text-slate-500 dark:text-slate-400" />
               {progress.mistakes.length > 0 && (
                 <span className="absolute -top-1 -right-1 text-[9px] font-mono font-bold px-1 rounded-full bg-rose-500 text-white leading-tight tabular-nums">
                   {progress.mistakes.length}
@@ -1224,7 +1224,7 @@ export const Layout: React.FC<LayoutProps> = ({
                 title={`Studio Palette: ${activePaletteMeta.name}`}
                 aria-expanded={paletteOpen}
               >
-                <Palette className="w-3.5 h-3.5 text-indigo-500" />
+                <Palette className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
                 <span
                   className="w-2.5 h-2.5 rounded-full ring-1 ring-black/20 dark:ring-white/25"
                   style={{ backgroundColor: activePaletteMeta.swatches[2] }}
@@ -1234,8 +1234,8 @@ export const Layout: React.FC<LayoutProps> = ({
               {paletteOpen && (
                 <div className="animate-fade-in absolute right-0 mt-2 w-72 rounded-2xl studio-card p-2 shadow-2xl z-50 space-y-1">
                   <div className="px-2.5 py-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                    <span>Studio 5.0 Palette</span>
-                    <span>4 Themes</span>
+                    <span>Theme</span>
+                    <span>Light · Dark</span>
                   </div>
                   {STUDIO_PALETTES.map((p) => {
                     const selected = p.id === activePalette;
@@ -1371,12 +1371,12 @@ export const Layout: React.FC<LayoutProps> = ({
               </button>
             </div>
 
-            {/* Studio 5.0 Palette & Layout Controls */}
+            {/* Theme & Layout Controls */}
             <div className="space-y-3 p-3.5 rounded-xl bg-slate-50/80 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.08]">
               <div className="flex items-center justify-between gap-2">
                 <div className="text-sm font-semibold flex items-center gap-1.5">
-                  <Palette className="w-4 h-4 text-indigo-500" />
-                  Studio 5.0 Palette
+                  <Palette className="w-4 h-4 text-slate-500 dark:text-slate-400" />
+                  Theme
                 </div>
                 <div className="hidden md:flex items-center gap-1 text-[11px]">
                   <span className="text-slate-400 mr-1">Sidebar:</span>

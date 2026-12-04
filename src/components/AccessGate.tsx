@@ -77,7 +77,7 @@ export const AccessGate: React.FC<{ children: React.ReactNode }> = ({ children }
           <div className="lg:col-span-7 space-y-5">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-400/25 text-xs font-bold text-indigo-300">
               <Sparkles className="w-3.5 h-3.5" />
-              UEH-ISB · Studio 5.0 · Exam Hub
+              UEH-ISB · Studio 6.0 · Exam Hub
             </div>
 
             <div className="flex items-start gap-4">

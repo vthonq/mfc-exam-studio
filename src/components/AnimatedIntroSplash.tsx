@@ -106,7 +106,7 @@ export const AnimatedIntroSplash: React.FC = () => {
             className="intro-text-rise inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/[0.06] border border-white/10 text-[10px] font-mono font-semibold text-indigo-300"
             style={{ animationDelay: '80ms' }}
           >
-            STUDIO 5.0
+            STUDIO 6.0
           </div>
           <h1
             className="intro-text-rise font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-white"
